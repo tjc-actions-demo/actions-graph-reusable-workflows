@@ -1,0 +1,19 @@
+name: 'Deploy Java Application'
+description: 'Deploys a Java application to the specified environment by calling the deploy script.'
+
+inputs:
+  environment:
+    description: 'The target deployment environment (e.g., staging, production)'
+    required: false
+    default: 'staging'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Make deploy script executable
+      shell: bash
+      run: chmod +x ${{ github.action_path }}/scripts/deploy.sh
+
+    - name: Run Java deploy script
+      shell: bash
+      run: ${{ github.action_path }}/scripts/deploy.sh ${{ inputs.environment }}
